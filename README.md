@@ -19,3 +19,10 @@ On Windows run: `bracket_checker.exe`
 5. Wait a few minutes; copy the published URL shown in the Pages section.
 
 Note: GitHub Pages serves `index.html`. It does not execute `main.c`; the webpage demonstrates the same bracket-checking logic in JavaScript while the C source remains in the repository.
+---
+
+## 🔗 Quick Links
+
+- 🌐 **Live Website:** [Open Bracket Checker](https://sornodip40-cell.github.io/Bracket_Checker_Using_Stack/)
+- 💻 **GitHub Repository:** [View Source Code](https://github.com/sornodip40-cell/Bracket_Checker_Using_Stack)
+- 📂 **C Source Code:** [View main.c](https://github.com/sornodip40-cell/Bracket_Checker_Using_Stack/blob/main/main.c)
