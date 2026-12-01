@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bracket Checker Using Stack</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:#101827;color:#eef2ff;font-family:Arial,sans-serif}
+main{width:min(680px,100%);padding:30px;background:#1b2638;border:1px solid #34445e;border-radius:18px;box-shadow:0 18px 50px #0005}
+h1{font-size:clamp(26px,5vw,36px)}p{color:#bac7dc;line-height:1.6}label{display:block;margin:22px 0 8px;font-weight:bold}
+textarea{width:100%;min-height:115px;padding:14px;border:1px solid #526582;border-radius:10px;background:#0e1726;color:white;font:16px monospace}
+button{margin-top:14px;padding:12px 20px;border:0;border-radius:9px;background:#82a7ff;color:#071326;font-weight:bold;font-size:16px}
+#result{display:none;margin-top:18px;padding:15px;border-radius:10px;font-weight:bold;line-height:1.5}
+.good{display:block!important;background:#123d32;color:#9af0cb}.bad{display:block!important;background:#49232b;color:#ffb4bd}
+small{color:#91a1ba}
+</style></head>
+<body><main>
+<h1>Bracket Checker Using Stack</h1>
+<p>A DSA mini project demonstrating bracket matching using the Stack (LIFO) concept.</p>
+<label for="expression">Enter an expression</label>
+<textarea id="expression" placeholder="Example: {[(a+b) * c]}"></textarea>
+<button id="check">Check Brackets</button>
+<div id="result" role="status" aria-live="polite"></div>
+<p>Supported brackets: ( ), { }, [ ]. Other characters are ignored.</p>
+<small>Interactive browser demonstration. The native C implementation is available in main.c.</small>
+</main>
+<script>
+function checkBalanced(s){
+ const stack=[], pairs={')':'(', '}':'{', ']':'['}, opens='({[';
+ for(const ch of s){
+  if(opens.includes(ch)) stack.push(ch);
+  else if(Object.prototype.hasOwnProperty.call(pairs,ch)){
+   if(stack.length===0 || stack.pop()!==pairs[ch]) return false;
+  }
+ }
+ return stack.length===0;
+}
+document.getElementById('check').addEventListener('click',()=>{
+ const ok=checkBalanced(document.getElementById('expression').value);
+ const out=document.getElementById('result');
+ out.className=ok?'good':'bad';
+ out.textContent=ok?'✓ Balanced brackets!':'✗ Not balanced. Check for missing or incorrectly ordered brackets.';
+});
+</script></body></html>
